@@ -8,3 +8,8 @@ build/
 *.bin
 *.elf
 *.map
+.venv/
+scada/dados/
+scada/logs/
+scada/backups/
+scada/configuracao-instalada.json

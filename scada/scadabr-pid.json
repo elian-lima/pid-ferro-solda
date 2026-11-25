@@ -1,0 +1,898 @@
+{
+  "dataSources": [
+    {
+      "xid": "DS_PID_FERRO",
+      "type": "MODBUS_IP",
+      "name": "PID Ferro - Ponte ESP32",
+      "enabled": true,
+      "host": "127.0.0.1",
+      "port": 5021,
+      "transportType": "TCP",
+      "encapsulated": false,
+      "createSocketMonitorPoint": false,
+      "updatePeriodType": "SECONDS",
+      "updatePeriods": 1,
+      "timeout": 2000,
+      "retries": 1,
+      "quantize": false,
+      "contiguousBatches": true,
+      "createSlaveMonitorPoints": false,
+      "maxReadBitCount": 1,
+      "maxReadRegisterCount": 2,
+      "maxWriteRegisterCount": 2
+    }
+  ],
+  "dataPoints": [
+    {
+      "xid": "DP_PID_TEMP",
+      "name": "Temperatura",
+      "deviceName": "PID - ESP32",
+      "dataSourceXid": "DS_PID_FERRO",
+      "enabled": true,
+      "loggingType": "ON_CHANGE",
+      "tolerance": 0,
+      "purgeType": "DAYS",
+      "purgePeriod": 30,
+      "defaultCacheSize": 30,
+      "pointLocator": {
+        "range": "HOLDING_REGISTER",
+        "modbusDataType": "FOUR_BYTE_FLOAT",
+        "slaveId": 1,
+        "offset": 0,
+        "bit": 0,
+        "registerCount": 2,
+        "slaveMonitor": false,
+        "socketMonitor": false,
+        "settableOverride": false,
+        "multiplier": 1,
+        "additive": 0
+      },
+      "textRenderer": {
+        "type": "ANALOG",
+        "format": "0.0",
+        "suffix": " °C"
+      },
+      "chartRenderer": {
+        "type": "IMAGE",
+        "timePeriodType": "MINUTES",
+        "numberOfPeriods": 10
+      },
+      "chartColour": "#e26128"
+    },
+    {
+      "xid": "DP_PID_SP",
+      "name": "Setpoint",
+      "deviceName": "PID - ESP32",
+      "dataSourceXid": "DS_PID_FERRO",
+      "enabled": true,
+      "loggingType": "ON_CHANGE",
+      "tolerance": 0,
+      "purgeType": "DAYS",
+      "purgePeriod": 30,
+      "defaultCacheSize": 30,
+      "pointLocator": {
+        "range": "HOLDING_REGISTER",
+        "modbusDataType": "FOUR_BYTE_FLOAT",
+        "slaveId": 1,
+        "offset": 2,
+        "bit": 0,
+        "registerCount": 2,
+        "slaveMonitor": false,
+        "socketMonitor": false,
+        "settableOverride": true,
+        "multiplier": 1,
+        "additive": 0
+      },
+      "textRenderer": {
+        "type": "ANALOG",
+        "format": "0.0",
+        "suffix": " °C"
+      },
+      "chartRenderer": {
+        "type": "IMAGE",
+        "timePeriodType": "MINUTES",
+        "numberOfPeriods": 10
+      },
+      "chartColour": "#2474c5"
+    },
+    {
+      "xid": "DP_PID_OUT",
+      "name": "Saida PID",
+      "deviceName": "PID - ESP32",
+      "dataSourceXid": "DS_PID_FERRO",
+      "enabled": true,
+      "loggingType": "ON_CHANGE",
+      "tolerance": 0,
+      "purgeType": "DAYS",
+      "purgePeriod": 30,
+      "defaultCacheSize": 30,
+      "pointLocator": {
+        "range": "HOLDING_REGISTER",
+        "modbusDataType": "FOUR_BYTE_FLOAT",
+        "slaveId": 1,
+        "offset": 4,
+        "bit": 0,
+        "registerCount": 2,
+        "slaveMonitor": false,
+        "socketMonitor": false,
+        "settableOverride": false,
+        "multiplier": 1,
+        "additive": 0
+      },
+      "textRenderer": {
+        "type": "ANALOG",
+        "format": "0.0",
+        "suffix": " %"
+      },
+      "chartRenderer": {
+        "type": "IMAGE",
+        "timePeriodType": "MINUTES",
+        "numberOfPeriods": 10
+      }
+    },
+    {
+      "xid": "DP_PID_KP",
+      "name": "Kp",
+      "deviceName": "PID - ESP32",
+      "dataSourceXid": "DS_PID_FERRO",
+      "enabled": true,
+      "loggingType": "ON_CHANGE",
+      "tolerance": 0,
+      "purgeType": "DAYS",
+      "purgePeriod": 30,
+      "defaultCacheSize": 30,
+      "pointLocator": {
+        "range": "HOLDING_REGISTER",
+        "modbusDataType": "FOUR_BYTE_FLOAT",
+        "slaveId": 1,
+        "offset": 6,
+        "bit": 0,
+        "registerCount": 2,
+        "slaveMonitor": false,
+        "socketMonitor": false,
+        "settableOverride": true,
+        "multiplier": 1,
+        "additive": 0
+      },
+      "textRenderer": {
+        "type": "ANALOG",
+        "format": "0.0000",
+        "suffix": ""
+      },
+      "chartRenderer": {
+        "type": "IMAGE",
+        "timePeriodType": "MINUTES",
+        "numberOfPeriods": 10
+      }
+    },
+    {
+      "xid": "DP_PID_KI",
+      "name": "Ki",
+      "deviceName": "PID - ESP32",
+      "dataSourceXid": "DS_PID_FERRO",
+      "enabled": true,
+      "loggingType": "ON_CHANGE",
+      "tolerance": 0,
+      "purgeType": "DAYS",
+      "purgePeriod": 30,
+      "defaultCacheSize": 30,
+      "pointLocator": {
+        "range": "HOLDING_REGISTER",
+        "modbusDataType": "FOUR_BYTE_FLOAT",
+        "slaveId": 1,
+        "offset": 8,
+        "bit": 0,
+        "registerCount": 2,
+        "slaveMonitor": false,
+        "socketMonitor": false,
+        "settableOverride": true,
+        "multiplier": 1,
+        "additive": 0
+      },
+      "textRenderer": {
+        "type": "ANALOG",
+        "format": "0.0000",
+        "suffix": ""
+      },
+      "chartRenderer": {
+        "type": "IMAGE",
+        "timePeriodType": "MINUTES",
+        "numberOfPeriods": 10
+      }
+    },
+    {
+      "xid": "DP_PID_KD",
+      "name": "Kd",
+      "deviceName": "PID - ESP32",
+      "dataSourceXid": "DS_PID_FERRO",
+      "enabled": true,
+      "loggingType": "ON_CHANGE",
+      "tolerance": 0,
+      "purgeType": "DAYS",
+      "purgePeriod": 30,
+      "defaultCacheSize": 30,
+      "pointLocator": {
+        "range": "HOLDING_REGISTER",
+        "modbusDataType": "FOUR_BYTE_FLOAT",
+        "slaveId": 1,
+        "offset": 10,
+        "bit": 0,
+        "registerCount": 2,
+        "slaveMonitor": false,
+        "socketMonitor": false,
+        "settableOverride": true,
+        "multiplier": 1,
+        "additive": 0
+      },
+      "textRenderer": {
+        "type": "ANALOG",
+        "format": "0.0000",
+        "suffix": ""
+      },
+      "chartRenderer": {
+        "type": "IMAGE",
+        "timePeriodType": "MINUTES",
+        "numberOfPeriods": 10
+      }
+    },
+    {
+      "xid": "DP_PID_RPM_SP",
+      "name": "RPM alvo",
+      "deviceName": "PID - ESP32",
+      "dataSourceXid": "DS_PID_FERRO",
+      "enabled": true,
+      "loggingType": "ON_CHANGE",
+      "tolerance": 0,
+      "purgeType": "DAYS",
+      "purgePeriod": 30,
+      "defaultCacheSize": 30,
+      "pointLocator": {
+        "range": "HOLDING_REGISTER",
+        "modbusDataType": "FOUR_BYTE_FLOAT",
+        "slaveId": 1,
+        "offset": 12,
+        "bit": 0,
+        "registerCount": 2,
+        "slaveMonitor": false,
+        "socketMonitor": false,
+        "settableOverride": true,
+        "multiplier": 1,
+        "additive": 0
+      },
+      "textRenderer": {
+        "type": "ANALOG",
+        "format": "0.0",
+        "suffix": " RPM"
+      },
+      "chartRenderer": {
+        "type": "IMAGE",
+        "timePeriodType": "MINUTES",
+        "numberOfPeriods": 10
+      }
+    },
+    {
+      "xid": "DP_PID_RPM_CALC",
+      "name": "RPM calculada",
+      "deviceName": "PID - ESP32",
+      "dataSourceXid": "DS_PID_FERRO",
+      "enabled": true,
+      "loggingType": "ON_CHANGE",
+      "tolerance": 0,
+      "purgeType": "DAYS",
+      "purgePeriod": 30,
+      "defaultCacheSize": 30,
+      "pointLocator": {
+        "range": "HOLDING_REGISTER",
+        "modbusDataType": "FOUR_BYTE_FLOAT",
+        "slaveId": 1,
+        "offset": 14,
+        "bit": 0,
+        "registerCount": 2,
+        "slaveMonitor": false,
+        "socketMonitor": false,
+        "settableOverride": false,
+        "multiplier": 1,
+        "additive": 0
+      },
+      "textRenderer": {
+        "type": "ANALOG",
+        "format": "0.0",
+        "suffix": " RPM"
+      },
+      "chartRenderer": {
+        "type": "IMAGE",
+        "timePeriodType": "MINUTES",
+        "numberOfPeriods": 10
+      }
+    },
+    {
+      "xid": "DP_PID_PECAS",
+      "name": "Contador de pecas",
+      "deviceName": "PID - ESP32",
+      "dataSourceXid": "DS_PID_FERRO",
+      "enabled": true,
+      "loggingType": "ON_CHANGE",
+      "tolerance": 0,
+      "purgeType": "DAYS",
+      "purgePeriod": 30,
+      "defaultCacheSize": 30,
+      "pointLocator": {
+        "range": "HOLDING_REGISTER",
+        "modbusDataType": "FOUR_BYTE_INT_UNSIGNED",
+        "slaveId": 1,
+        "offset": 16,
+        "bit": 0,
+        "registerCount": 2,
+        "slaveMonitor": false,
+        "socketMonitor": false,
+        "settableOverride": false,
+        "multiplier": 1,
+        "additive": 0
+      },
+      "textRenderer": {
+        "type": "ANALOG",
+        "format": "0",
+        "suffix": ""
+      },
+      "chartRenderer": {
+        "type": "IMAGE",
+        "timePeriodType": "MINUTES",
+        "numberOfPeriods": 10
+      }
+    },
+    {
+      "xid": "DP_PID_TEMPO",
+      "name": "Tempo de execucao",
+      "deviceName": "PID - ESP32",
+      "dataSourceXid": "DS_PID_FERRO",
+      "enabled": true,
+      "loggingType": "ON_CHANGE",
+      "tolerance": 0,
+      "purgeType": "DAYS",
+      "purgePeriod": 30,
+      "defaultCacheSize": 30,
+      "pointLocator": {
+        "range": "HOLDING_REGISTER",
+        "modbusDataType": "FOUR_BYTE_INT_UNSIGNED",
+        "slaveId": 1,
+        "offset": 18,
+        "bit": 0,
+        "registerCount": 2,
+        "slaveMonitor": false,
+        "socketMonitor": false,
+        "settableOverride": false,
+        "multiplier": 0.001,
+        "additive": 0
+      },
+      "textRenderer": {
+        "type": "ANALOG",
+        "format": "0.0",
+        "suffix": " s"
+      },
+      "chartRenderer": {
+        "type": "IMAGE",
+        "timePeriodType": "MINUTES",
+        "numberOfPeriods": 10
+      }
+    },
+    {
+      "xid": "DP_PID_HEAT",
+      "name": "Aquecimento habilitado",
+      "deviceName": "PID - ESP32",
+      "dataSourceXid": "DS_PID_FERRO",
+      "enabled": true,
+      "loggingType": "ON_CHANGE",
+      "tolerance": 0,
+      "purgeType": "DAYS",
+      "purgePeriod": 30,
+      "defaultCacheSize": 30,
+      "pointLocator": {
+        "range": "COIL_STATUS",
+        "modbusDataType": "BINARY",
+        "slaveId": 1,
+        "offset": 0,
+        "bit": 0,
+        "registerCount": 1,
+        "slaveMonitor": false,
+        "socketMonitor": false,
+        "settableOverride": true,
+        "multiplier": 1,
+        "additive": 0
+      },
+      "textRenderer": {
+        "type": "BINARY",
+        "zeroLabel": "Desligado",
+        "oneLabel": "Habilitado",
+        "zeroColour": "#64748b",
+        "oneColour": "#047857"
+      },
+      "chartRenderer": {
+        "type": "IMAGE",
+        "timePeriodType": "MINUTES",
+        "numberOfPeriods": 10
+      }
+    },
+    {
+      "xid": "DP_PID_MOTOR",
+      "name": "Esteira",
+      "deviceName": "PID - ESP32",
+      "dataSourceXid": "DS_PID_FERRO",
+      "enabled": true,
+      "loggingType": "ON_CHANGE",
+      "tolerance": 0,
+      "purgeType": "DAYS",
+      "purgePeriod": 30,
+      "defaultCacheSize": 30,
+      "pointLocator": {
+        "range": "COIL_STATUS",
+        "modbusDataType": "BINARY",
+        "slaveId": 1,
+        "offset": 1,
+        "bit": 0,
+        "registerCount": 1,
+        "slaveMonitor": false,
+        "socketMonitor": false,
+        "settableOverride": true,
+        "multiplier": 1,
+        "additive": 0
+      },
+      "textRenderer": {
+        "type": "BINARY",
+        "zeroLabel": "Parada",
+        "oneLabel": "Em movimento",
+        "zeroColour": "#64748b",
+        "oneColour": "#047857"
+      },
+      "chartRenderer": {
+        "type": "IMAGE",
+        "timePeriodType": "MINUTES",
+        "numberOfPeriods": 10
+      }
+    },
+    {
+      "xid": "DP_PID_SENT",
+      "name": "Sentido",
+      "deviceName": "PID - ESP32",
+      "dataSourceXid": "DS_PID_FERRO",
+      "enabled": true,
+      "loggingType": "ON_CHANGE",
+      "tolerance": 0,
+      "purgeType": "DAYS",
+      "purgePeriod": 30,
+      "defaultCacheSize": 30,
+      "pointLocator": {
+        "range": "COIL_STATUS",
+        "modbusDataType": "BINARY",
+        "slaveId": 1,
+        "offset": 2,
+        "bit": 0,
+        "registerCount": 1,
+        "slaveMonitor": false,
+        "socketMonitor": false,
+        "settableOverride": true,
+        "multiplier": 1,
+        "additive": 0
+      },
+      "textRenderer": {
+        "type": "BINARY",
+        "zeroLabel": "Anti-horario",
+        "oneLabel": "Horario",
+        "zeroColour": "#64748b",
+        "oneColour": "#047857"
+      },
+      "chartRenderer": {
+        "type": "IMAGE",
+        "timePeriodType": "MINUTES",
+        "numberOfPeriods": 10
+      }
+    },
+    {
+      "xid": "DP_PID_FALHA",
+      "name": "Falha do termopar",
+      "deviceName": "PID - ESP32",
+      "dataSourceXid": "DS_PID_FERRO",
+      "enabled": true,
+      "loggingType": "ON_CHANGE",
+      "tolerance": 0,
+      "purgeType": "DAYS",
+      "purgePeriod": 30,
+      "defaultCacheSize": 30,
+      "pointLocator": {
+        "range": "COIL_STATUS",
+        "modbusDataType": "BINARY",
+        "slaveId": 1,
+        "offset": 3,
+        "bit": 0,
+        "registerCount": 1,
+        "slaveMonitor": false,
+        "socketMonitor": false,
+        "settableOverride": false,
+        "multiplier": 1,
+        "additive": 0
+      },
+      "textRenderer": {
+        "type": "BINARY",
+        "zeroLabel": "Normal",
+        "oneLabel": "FALHA",
+        "zeroColour": "#64748b",
+        "oneColour": "#dc2626"
+      },
+      "chartRenderer": {
+        "type": "IMAGE",
+        "timePeriodType": "MINUTES",
+        "numberOfPeriods": 10
+      }
+    },
+    {
+      "xid": "DP_PID_ONLINE",
+      "name": "Comunicacao ESP32",
+      "deviceName": "PID - ESP32",
+      "dataSourceXid": "DS_PID_FERRO",
+      "enabled": true,
+      "loggingType": "ON_CHANGE",
+      "tolerance": 0,
+      "purgeType": "DAYS",
+      "purgePeriod": 30,
+      "defaultCacheSize": 30,
+      "pointLocator": {
+        "range": "COIL_STATUS",
+        "modbusDataType": "BINARY",
+        "slaveId": 1,
+        "offset": 4,
+        "bit": 0,
+        "registerCount": 1,
+        "slaveMonitor": false,
+        "socketMonitor": false,
+        "settableOverride": false,
+        "multiplier": 1,
+        "additive": 0
+      },
+      "textRenderer": {
+        "type": "BINARY",
+        "zeroLabel": "Desconectado",
+        "oneLabel": "Conectado",
+        "zeroColour": "#64748b",
+        "oneColour": "#047857"
+      }
+    },
+    {
+      "xid": "DP_PID_ZERAR",
+      "name": "Zerar contador",
+      "deviceName": "PID - ESP32",
+      "dataSourceXid": "DS_PID_FERRO",
+      "enabled": true,
+      "loggingType": "ON_CHANGE",
+      "tolerance": 0,
+      "purgeType": "DAYS",
+      "purgePeriod": 30,
+      "defaultCacheSize": 30,
+      "pointLocator": {
+        "range": "COIL_STATUS",
+        "modbusDataType": "BINARY",
+        "slaveId": 1,
+        "offset": 5,
+        "bit": 0,
+        "registerCount": 1,
+        "slaveMonitor": false,
+        "socketMonitor": false,
+        "settableOverride": true,
+        "multiplier": 1,
+        "additive": 0
+      },
+      "textRenderer": {
+        "type": "BINARY",
+        "zeroLabel": "Pronto",
+        "oneLabel": "Zerar",
+        "zeroColour": "#64748b",
+        "oneColour": "#047857"
+      }
+    },
+    {
+      "xid": "DP_PID_ERRO",
+      "name": "Comando rejeitado",
+      "deviceName": "PID - ESP32",
+      "dataSourceXid": "DS_PID_FERRO",
+      "enabled": true,
+      "loggingType": "ON_CHANGE",
+      "tolerance": 0,
+      "purgeType": "DAYS",
+      "purgePeriod": 30,
+      "defaultCacheSize": 30,
+      "pointLocator": {
+        "range": "COIL_STATUS",
+        "modbusDataType": "BINARY",
+        "slaveId": 1,
+        "offset": 6,
+        "bit": 0,
+        "registerCount": 1,
+        "slaveMonitor": false,
+        "socketMonitor": false,
+        "settableOverride": false,
+        "multiplier": 1,
+        "additive": 0
+      },
+      "textRenderer": {
+        "type": "BINARY",
+        "zeroLabel": "Normal",
+        "oneLabel": "Verificar comando",
+        "zeroColour": "#64748b",
+        "oneColour": "#dc2626"
+      }
+    }
+  ],
+  "watchLists": [
+    {
+      "xid": "WL_PID_FERRO",
+      "user": "admin",
+      "name": "PID - Ferro de solda",
+      "dataPoints": [
+        "DP_PID_TEMP",
+        "DP_PID_SP",
+        "DP_PID_OUT",
+        "DP_PID_KP",
+        "DP_PID_KI",
+        "DP_PID_KD",
+        "DP_PID_RPM_SP",
+        "DP_PID_RPM_CALC",
+        "DP_PID_PECAS",
+        "DP_PID_TEMPO",
+        "DP_PID_HEAT",
+        "DP_PID_MOTOR",
+        "DP_PID_SENT",
+        "DP_PID_FALHA",
+        "DP_PID_ONLINE",
+        "DP_PID_ZERAR",
+        "DP_PID_ERRO"
+      ],
+      "sharingUsers": []
+    }
+  ],
+  "graphicalViews": [
+    {
+      "xid": "GV_PID_FERRO",
+      "name": "PID - Ferro de solda e esteira",
+      "user": "admin",
+      "backgroundFilename": "",
+      "anonymousAccess": "NONE",
+      "sharingUsers": [],
+      "viewComponents": [
+        {
+          "type": "HTML",
+          "x": 0,
+          "y": 0,
+          "content": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1280\" height=\"1050\" viewBox=\"0 0 1280 1050\" role=\"img\" aria-label=\"Painel PID do ferro de solda\"><style>text{font-family:Segoe UI,Arial,sans-serif;fill:#1e293b}.label{font-size:14px;fill:#64748b}.title{font-size:17px;font-weight:700;letter-spacing:1px}.small{font-size:12px;fill:#64748b}</style><rect width=\"1280\" height=\"1050\" fill=\"#f1f5f9\"/><rect width=\"1280\" height=\"100\" rx=\"8\" fill=\"#122b40\"/><text x=\"30\" y=\"43\" style=\"fill:white;font-size:27px;font-weight:700\">PID / FERRO DE SOLDA</text><text x=\"31\" y=\"74\" style=\"fill:#c5d8e8;font-size:14px\">CONTROLE TÉRMICO · ESTEIRA · CONTAGEM DE PEÇAS</text><text x=\"1000\" y=\"30\" style=\"fill:#c5d8e8;font-size:12px\">COMUNICAÇÃO ESP32</text><rect x=\"24\" y=\"124\" width=\"340\" height=\"466\" rx=\"12\" fill=\"white\" stroke=\"#dce4ed\"/><rect x=\"384\" y=\"124\" width=\"872\" height=\"466\" rx=\"12\" fill=\"white\" stroke=\"#dce4ed\"/><rect x=\"24\" y=\"614\" width=\"340\" height=\"414\" rx=\"12\" fill=\"white\" stroke=\"#dce4ed\"/><rect x=\"384\" y=\"614\" width=\"872\" height=\"414\" rx=\"12\" fill=\"white\" stroke=\"#dce4ed\"/><text x=\"46\" y=\"158\" class=\"title\">CONTROLE TÉRMICO</text><text x=\"46\" y=\"189\" class=\"label\">TEMPERATURA MEDIDA</text><text x=\"46\" y=\"290\" class=\"label\">Setpoint</text><text x=\"46\" y=\"346\" class=\"label\">Kp</text><text x=\"46\" y=\"389\" class=\"label\">Ki</text><text x=\"46\" y=\"432\" class=\"label\">Kd</text><text x=\"46\" y=\"489\" class=\"label\">Aquecimento</text><text x=\"46\" y=\"540\" class=\"label\">Termopar</text><text x=\"412\" y=\"158\" class=\"title\">PROCESSO</text><text x=\"412\" y=\"189\" class=\"small\">Termopar K / MAX6675 · SSR · motor de passo</text><text x=\"660\" y=\"261\" class=\"title\">CÂMARA DE AQUECIMENTO</text><text x=\"464\" y=\"504\" class=\"label\">Saída do PID</text><text x=\"896\" y=\"504\" class=\"label\">Comando</text><text x=\"412\" y=\"561\" class=\"small\">O PID permanece no ESP32. A supervisão envia parâmetros e comandos.</text><text x=\"46\" y=\"650\" class=\"title\">ESTEIRA E PRODUÇÃO</text><text x=\"46\" y=\"701\" class=\"label\">RPM alvo</text><text x=\"46\" y=\"751\" class=\"label\">RPM calculada</text><text x=\"46\" y=\"801\" class=\"label\">Esteira</text><text x=\"46\" y=\"851\" class=\"label\">Sentido</text><text x=\"46\" y=\"907\" class=\"label\">Peças</text><text x=\"46\" y=\"962\" class=\"label\">Contador</text><text x=\"46\" y=\"1002\" class=\"small\">RPM calculada pelo firmware; sem tacômetro.</text><text x=\"412\" y=\"650\" class=\"title\">TEMPERATURA E SETPOINT / 10 MIN</text><path d=\"M610 392 V268 L655 226 H1094 L1134 268 V392 Z\" fill=\"#fff0cb\" stroke=\"#a27f43\" stroke-width=\"2\"/><rect x=\"1045\" y=\"202\" width=\"52\" height=\"24\" rx=\"4\" fill=\"#a8b5c4\"/><rect x=\"695\" y=\"277\" width=\"345\" height=\"75\" rx=\"6\" fill=\"#fff\" stroke=\"#dfc785\"/><rect x=\"437\" y=\"392\" width=\"763\" height=\"21\" rx=\"5\" fill=\"#64748b\"/><rect x=\"437\" y=\"413\" width=\"763\" height=\"38\" rx=\"5\" fill=\"#dce4ed\"/><rect x=\"455\" y=\"450\" width=\"17\" height=\"25\" fill=\"#64748b\"/><rect x=\"1165\" y=\"450\" width=\"17\" height=\"25\" fill=\"#64748b\"/><circle cx=\"467\" cy=\"431\" r=\"12\" fill=\"#f8fafc\" stroke=\"#94a3b8\"/><circle cx=\"513\" cy=\"431\" r=\"12\" fill=\"#f8fafc\" stroke=\"#94a3b8\"/><circle cx=\"559\" cy=\"431\" r=\"12\" fill=\"#f8fafc\" stroke=\"#94a3b8\"/><circle cx=\"605\" cy=\"431\" r=\"12\" fill=\"#f8fafc\" stroke=\"#94a3b8\"/><circle cx=\"651\" cy=\"431\" r=\"12\" fill=\"#f8fafc\" stroke=\"#94a3b8\"/><circle cx=\"697\" cy=\"431\" r=\"12\" fill=\"#f8fafc\" stroke=\"#94a3b8\"/><circle cx=\"743\" cy=\"431\" r=\"12\" fill=\"#f8fafc\" stroke=\"#94a3b8\"/><circle cx=\"789\" cy=\"431\" r=\"12\" fill=\"#f8fafc\" stroke=\"#94a3b8\"/><circle cx=\"835\" cy=\"431\" r=\"12\" fill=\"#f8fafc\" stroke=\"#94a3b8\"/><circle cx=\"881\" cy=\"431\" r=\"12\" fill=\"#f8fafc\" stroke=\"#94a3b8\"/><circle cx=\"927\" cy=\"431\" r=\"12\" fill=\"#f8fafc\" stroke=\"#94a3b8\"/><circle cx=\"973\" cy=\"431\" r=\"12\" fill=\"#f8fafc\" stroke=\"#94a3b8\"/><circle cx=\"1019\" cy=\"431\" r=\"12\" fill=\"#f8fafc\" stroke=\"#94a3b8\"/><circle cx=\"1065\" cy=\"431\" r=\"12\" fill=\"#f8fafc\" stroke=\"#94a3b8\"/><circle cx=\"1111\" cy=\"431\" r=\"12\" fill=\"#f8fafc\" stroke=\"#94a3b8\"/><circle cx=\"1157\" cy=\"431\" r=\"12\" fill=\"#f8fafc\" stroke=\"#94a3b8\"/><rect x=\"484\" y=\"375\" width=\"48\" height=\"15\" rx=\"2\" fill=\"#168764\"/><path d=\"M491 378h34m-34 5h34\" stroke=\"#afd2a1\"/><rect x=\"565\" y=\"375\" width=\"48\" height=\"15\" rx=\"2\" fill=\"#168764\"/><path d=\"M572 378h34m-34 5h34\" stroke=\"#afd2a1\"/><rect x=\"1050\" y=\"375\" width=\"48\" height=\"15\" rx=\"2\" fill=\"#168764\"/><path d=\"M1057 378h34m-34 5h34\" stroke=\"#afd2a1\"/><rect x=\"1133\" y=\"375\" width=\"48\" height=\"15\" rx=\"2\" fill=\"#168764\"/><path d=\"M1140 378h34m-34 5h34\" stroke=\"#afd2a1\"/><text x=\"660\" y=\"261\" class=\"title\">CÂMARA DE AQUECIMENTO</text><text x=\"714\" y=\"302\" class=\"label\">SV</text><text x=\"714\" y=\"336\" class=\"label\">SP</text></svg>"
+        },
+        {
+          "type": "SIMPLE",
+          "x": 1000,
+          "y": 44,
+          "dataPointXid": "DP_PID_ONLINE",
+          "nameOverride": "",
+          "displayPointName": false,
+          "displayControls": true,
+          "settableOverride": false,
+          "bkgdColorOverride": "",
+          "styleAttribute": "font:600 18px Segoe UI,Arial,sans-serif;color:#1e293b;white-space:nowrap;"
+        },
+        {
+          "type": "SIMPLE",
+          "x": 46,
+          "y": 203,
+          "dataPointXid": "DP_PID_TEMP",
+          "nameOverride": "",
+          "displayPointName": false,
+          "displayControls": true,
+          "settableOverride": false,
+          "bkgdColorOverride": "",
+          "styleAttribute": "font:600 38px Segoe UI,Arial,sans-serif;color:#1e293b;white-space:nowrap;"
+        },
+        {
+          "type": "SIMPLE",
+          "x": 166,
+          "y": 268,
+          "dataPointXid": "DP_PID_SP",
+          "nameOverride": "",
+          "displayPointName": false,
+          "displayControls": true,
+          "settableOverride": true,
+          "bkgdColorOverride": "",
+          "styleAttribute": "font:600 24px Segoe UI,Arial,sans-serif;color:#1e293b;white-space:nowrap;"
+        },
+        {
+          "type": "SIMPLE",
+          "x": 166,
+          "y": 327,
+          "dataPointXid": "DP_PID_KP",
+          "nameOverride": "",
+          "displayPointName": false,
+          "displayControls": true,
+          "settableOverride": true,
+          "bkgdColorOverride": "",
+          "styleAttribute": "font:600 21px Segoe UI,Arial,sans-serif;color:#1e293b;white-space:nowrap;"
+        },
+        {
+          "type": "SIMPLE",
+          "x": 166,
+          "y": 370,
+          "dataPointXid": "DP_PID_KI",
+          "nameOverride": "",
+          "displayPointName": false,
+          "displayControls": true,
+          "settableOverride": true,
+          "bkgdColorOverride": "",
+          "styleAttribute": "font:600 21px Segoe UI,Arial,sans-serif;color:#1e293b;white-space:nowrap;"
+        },
+        {
+          "type": "SIMPLE",
+          "x": 166,
+          "y": 413,
+          "dataPointXid": "DP_PID_KD",
+          "nameOverride": "",
+          "displayPointName": false,
+          "displayControls": true,
+          "settableOverride": true,
+          "bkgdColorOverride": "",
+          "styleAttribute": "font:600 21px Segoe UI,Arial,sans-serif;color:#1e293b;white-space:nowrap;"
+        },
+        {
+          "type": "SIMPLE",
+          "x": 166,
+          "y": 468,
+          "dataPointXid": "DP_PID_HEAT",
+          "nameOverride": "",
+          "displayPointName": false,
+          "displayControls": true,
+          "settableOverride": true,
+          "bkgdColorOverride": "",
+          "styleAttribute": "font:600 17px Segoe UI,Arial,sans-serif;color:#1e293b;white-space:nowrap;"
+        },
+        {
+          "type": "SIMPLE",
+          "x": 166,
+          "y": 519,
+          "dataPointXid": "DP_PID_FALHA",
+          "nameOverride": "",
+          "displayPointName": false,
+          "displayControls": true,
+          "settableOverride": false,
+          "bkgdColorOverride": "",
+          "styleAttribute": "font:600 17px Segoe UI,Arial,sans-serif;color:#1e293b;white-space:nowrap;"
+        },
+        {
+          "type": "SIMPLE",
+          "x": 563,
+          "y": 482,
+          "dataPointXid": "DP_PID_OUT",
+          "nameOverride": "",
+          "displayPointName": false,
+          "displayControls": true,
+          "settableOverride": false,
+          "bkgdColorOverride": "",
+          "styleAttribute": "font:600 23px Segoe UI,Arial,sans-serif;color:#1e293b;white-space:nowrap;"
+        },
+        {
+          "type": "SIMPLE",
+          "x": 985,
+          "y": 485,
+          "dataPointXid": "DP_PID_ERRO",
+          "nameOverride": "",
+          "displayPointName": false,
+          "displayControls": true,
+          "settableOverride": false,
+          "bkgdColorOverride": "",
+          "styleAttribute": "font:600 15px Segoe UI,Arial,sans-serif;color:#1e293b;white-space:nowrap;"
+        },
+        {
+          "type": "SIMPLE",
+          "x": 191,
+          "y": 680,
+          "dataPointXid": "DP_PID_RPM_SP",
+          "nameOverride": "",
+          "displayPointName": false,
+          "displayControls": true,
+          "settableOverride": true,
+          "bkgdColorOverride": "",
+          "styleAttribute": "font:600 20px Segoe UI,Arial,sans-serif;color:#1e293b;white-space:nowrap;"
+        },
+        {
+          "type": "SIMPLE",
+          "x": 191,
+          "y": 730,
+          "dataPointXid": "DP_PID_RPM_CALC",
+          "nameOverride": "",
+          "displayPointName": false,
+          "displayControls": true,
+          "settableOverride": false,
+          "bkgdColorOverride": "",
+          "styleAttribute": "font:600 20px Segoe UI,Arial,sans-serif;color:#1e293b;white-space:nowrap;"
+        },
+        {
+          "type": "SIMPLE",
+          "x": 166,
+          "y": 780,
+          "dataPointXid": "DP_PID_MOTOR",
+          "nameOverride": "",
+          "displayPointName": false,
+          "displayControls": true,
+          "settableOverride": true,
+          "bkgdColorOverride": "",
+          "styleAttribute": "font:600 16px Segoe UI,Arial,sans-serif;color:#1e293b;white-space:nowrap;"
+        },
+        {
+          "type": "SIMPLE",
+          "x": 166,
+          "y": 830,
+          "dataPointXid": "DP_PID_SENT",
+          "nameOverride": "",
+          "displayPointName": false,
+          "displayControls": true,
+          "settableOverride": true,
+          "bkgdColorOverride": "",
+          "styleAttribute": "font:600 16px Segoe UI,Arial,sans-serif;color:#1e293b;white-space:nowrap;"
+        },
+        {
+          "type": "SIMPLE",
+          "x": 191,
+          "y": 879,
+          "dataPointXid": "DP_PID_PECAS",
+          "nameOverride": "",
+          "displayPointName": false,
+          "displayControls": true,
+          "settableOverride": false,
+          "bkgdColorOverride": "",
+          "styleAttribute": "font:600 26px Segoe UI,Arial,sans-serif;color:#1e293b;white-space:nowrap;"
+        },
+        {
+          "type": "SIMPLE",
+          "x": 166,
+          "y": 941,
+          "dataPointXid": "DP_PID_ZERAR",
+          "nameOverride": "",
+          "displayPointName": false,
+          "displayControls": true,
+          "settableOverride": true,
+          "bkgdColorOverride": "",
+          "styleAttribute": "font:600 16px Segoe UI,Arial,sans-serif;color:#1e293b;white-space:nowrap;"
+        },
+        {
+          "type": "SIMPLE",
+          "x": 760,
+          "y": 279,
+          "dataPointXid": "DP_PID_TEMP",
+          "nameOverride": "",
+          "displayPointName": false,
+          "displayControls": false,
+          "settableOverride": false,
+          "bkgdColorOverride": "",
+          "styleAttribute": "font:600 25px Segoe UI,Arial,sans-serif;color:#1e293b;white-space:nowrap;"
+        },
+        {
+          "type": "SIMPLE",
+          "x": 760,
+          "y": 315,
+          "dataPointXid": "DP_PID_SP",
+          "nameOverride": "",
+          "displayPointName": false,
+          "displayControls": false,
+          "settableOverride": false,
+          "bkgdColorOverride": "",
+          "styleAttribute": "font:600 20px Segoe UI,Arial,sans-serif;color:#1e293b;white-space:nowrap;"
+        },
+        {
+          "type": "IMAGE_CHART",
+          "name": "Temperatura e setpoint",
+          "x": 410,
+          "y": 675,
+          "width": 815,
+          "height": 310,
+          "durationType": "MINUTES",
+          "durationPeriods": 10,
+          "children": {
+            "point1": "DP_PID_TEMP",
+            "point2": "DP_PID_SP"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -19,6 +19,12 @@ scripts/     Análises e identificação do processo
 docs/        Esquemas, listas de materiais e checklists
 ```
 
+## Integração com ScadaBR
+
+A pasta [`scada/`](scada/README.md) acrescenta uma ponte para o protocolo serial original do ESP32, uma fonte Modbus TCP, 17 pontos, lista de supervisão e representação gráfica nativa. A prévia está em [`scada/preview.html`](scada/preview.html) e o pacote de importação em [`scada/scadabr-pid.json`](scada/scadabr-pid.json).
+
+O firmware e a interface originais permanecem disponíveis. Consulte as instruções da integração antes de iniciar o gateway.
+
 ## Licença
 
 Distribuído sob a licença MIT. Veja o arquivo [LICENSE](LICENSE).
