@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+ensaio_*.csv
+ensaios/
+.vscode/
+.idea/
+build/
+*.bin
+*.elf
+*.map
