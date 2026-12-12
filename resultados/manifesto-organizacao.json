@@ -1,0 +1,122 @@
+[
+  {
+    "origem": "simulacao/execucoes/20261212-153757-cfe1ae/manifesto.json",
+    "destino": "resultados/ensaio-pid-20261212/manifesto.json",
+    "sha256": "d349eb2fbf1319e575def9b47a7155ab036df81f741ddcdab7cdebbe7efc6461"
+  },
+  {
+    "origem": "simulacao/execucoes/20261212-153757-cfe1ae/resultado.json",
+    "destino": "resultados/ensaio-pid-20261212/resultado.json",
+    "sha256": "3e6ed0d5f89a39ce4c7229339c3f69e4b5352074d2c0a9062840d61f169d5eec"
+  },
+  {
+    "origem": "simulacao/execucoes/20261212-153757-cfe1ae/conclusao-verificada.json",
+    "destino": "resultados/ensaio-pid-20261212/conclusao-verificada.json",
+    "sha256": "cd53b5ebac137642947cefc8b23d81da13dc2ca8e6b2671d1d681719eaf18b75"
+  },
+  {
+    "origem": "simulacao/execucoes/20261212-153757-cfe1ae/eventos.jsonl",
+    "destino": "resultados/ensaio-pid-20261212/eventos.jsonl",
+    "sha256": "16aa23540e3cae9fbad4f0900b89edf56b21ee22f3a4c3ac837c0f9e68f605af"
+  },
+  {
+    "origem": "simulacao/execucoes/20261212-153757-cfe1ae/amostras-modelo.csv",
+    "destino": "resultados/ensaio-pid-20261212/amostras-modelo.csv",
+    "sha256": "cc979262e3e55211df1c44ecaccbce641e256ebb6b2e85dc378701117cf2334d"
+  },
+  {
+    "origem": "simulacao/execucoes/20261212-153757-cfe1ae/codesys.log",
+    "destino": "resultados/ensaio-pid-20261212/codesys.log",
+    "sha256": "aac5c8d09c9c103df9feb4d5041e1e3ca28cf019f87447759939bdffeecb592c"
+  },
+  {
+    "origem": "simulacao/config.json",
+    "destino": "resultados/ensaio-pid-20261212/configuracao.json",
+    "sha256": "a4cfbed9e9f05a1367c9eb3e272aba496e9820e075c3cc645bd30246a601a98a"
+  },
+  {
+    "origem": "simulacao/execucoes/20261212-153757-cfe1ae/analise-scadabr/metricas.json",
+    "destino": "resultados/ensaio-pid-20261212/analise-scadabr/metricas.json",
+    "sha256": "bced2e5cacedf9643c49638f30189b15529214e78ee644342c0433a4fc6a2c87"
+  },
+  {
+    "origem": "simulacao/execucoes/20261212-153757-cfe1ae/analise-scadabr/tabela-registro.csv",
+    "destino": "resultados/ensaio-pid-20261212/analise-scadabr/tabela-registro.csv",
+    "sha256": "4c9b376c2e6b1943ce43f34810adff7833f14dd67e24d0fc92b4d525a0d5909c"
+  },
+  {
+    "origem": "simulacao/execucoes/20261212-153757-cfe1ae/evidencias/09-registro-final/temperatura-e-setpoint.png",
+    "destino": "resultados/ensaio-pid-20261212/scadabr/temperatura-e-setpoint.png",
+    "sha256": "6ca47e85f78e6aeb0eaa723837a815dca2a864d3220413d431c6a5b2d2ef3af7"
+  },
+  {
+    "origem": "simulacao/execucoes/20261212-153757-cfe1ae/evidencias/09-registro-final/potencia-pid.png",
+    "destino": "resultados/ensaio-pid-20261212/scadabr/potencia-pid.png",
+    "sha256": "00109b7373d542c39dc226ee0df2d47f88bf710a5e72df400fbc8d07d7b8d3be"
+  },
+  {
+    "origem": "simulacao/execucoes/20261212-153757-cfe1ae/evidencias/09-registro-final/presenca-de-placas.png",
+    "destino": "resultados/ensaio-pid-20261212/scadabr/presenca-de-placas.png",
+    "sha256": "1e2e0a2931ef4b93ebf09e0bbdc253d7e2056785741bda6de374917f1c5ea251"
+  },
+  {
+    "origem": "simulacao/execucoes/20261212-153757-cfe1ae/evidencias/09-registro-final/vibracao.png",
+    "destino": "resultados/ensaio-pid-20261212/scadabr/vibracao.png",
+    "sha256": "81b0ac343d97bcc84a6bc12d8d1bfec8f932ac184339b52186788aff4c1226a5"
+  },
+  {
+    "origem": "simulacao/execucoes/20261212-153757-cfe1ae/evidencias/09-registro-final/esteira-e-alarme.png",
+    "destino": "resultados/ensaio-pid-20261212/scadabr/esteira-e-alarme.png",
+    "sha256": "551dba5f2d2208f576e149ca9136a66cfe4a803267c1aa0d8a17a31eb448f454"
+  },
+  {
+    "origem": "simulacao/execucoes/20261212-153757-cfe1ae/evidencias/09-registro-final/termos-p-e-i.png",
+    "destino": "resultados/ensaio-pid-20261212/scadabr/termos-p-e-i.png",
+    "sha256": "1cf452380a078be81df646edf0b70af3c32c07a4c7bfdd41024ccea6ba852976"
+  },
+  {
+    "origem": "simulacao/execucoes/20261212-153757-cfe1ae/evidencias/09-registro-final/historico-scadabr.csv",
+    "destino": "resultados/ensaio-pid-20261212/scadabr/historico-scadabr.csv",
+    "sha256": "8a7a81e6fc477c9ad7b7eb425c7524c3d7e9fdc5fc04e8ae69ba56eecab27a87"
+  },
+  {
+    "origem": "simulacao/execucoes/20261212-153757-cfe1ae/evidencias/09-registro-final/origem.json",
+    "destino": "resultados/ensaio-pid-20261212/scadabr/origem.json",
+    "sha256": "446823f24630cb041dcb3dbf6d98cdc351b5a278f0369c2973e563605d82bbec"
+  },
+  {
+    "origem": "simulacao/execucoes/20261212-153757-cfe1ae/evidencias/09-registro-final/tabela-scadabr.html",
+    "destino": "resultados/ensaio-pid-20261212/scadabr/tabela-scadabr.html",
+    "sha256": "c45ce2ad5c35d63116bf5ea435fb24ef899b7421a9e5878547957d1e925f3ce5"
+  },
+  {
+    "origem": "simulacao/execucoes/20261212-153757-cfe1ae/evidencias/compilacao.log",
+    "destino": "resultados/ensaio-pid-20261212/validacao/compilacao.log",
+    "sha256": "0d45f5efa6dae6772e5b9f60ab4d5c463d0637e51e97c5df58bb7dd59c951117"
+  },
+  {
+    "origem": "simulacao/execucoes/20261212-153757-cfe1ae/evidencias/testes-27-pid.log",
+    "destino": "resultados/ensaio-pid-20261212/validacao/testes-27-pid.log",
+    "sha256": "465eddc1f3a36718179f77cc335cee1cbd792591bd708174c7d7febdd1c2a165"
+  },
+  {
+    "origem": "simulacao/verificacoes-preparacao.log",
+    "destino": "resultados/ensaio-pid-20261212/validacao/verificacoes-locais.log",
+    "sha256": "facf8fc0567e9dba53208428c8e719a86f03edf9d5eb91fd1b4ba8c04e19b5e4"
+  },
+  {
+    "origem": "automacao-forno/codesys/compilacao.log",
+    "destino": "resultados/legado-histerese/compilacao.log",
+    "sha256": "a689f9672facbbfea50ccd441490cf38b87aee3320b1665affae231604a37f0e"
+  },
+  {
+    "origem": "automacao-forno/codesys/simulacao.log",
+    "destino": "resultados/legado-histerese/simulacao.log",
+    "sha256": "8addbf1115927704c689e988d0215357bcd7ce084727b4536b22d3c797137869"
+  },
+  {
+    "origem": "dados-compartilhados/testes-codesys.csv",
+    "destino": "resultados/legado-histerese/testes-codesys.csv",
+    "sha256": "78dd4e002cd9da110862046dda3bff08abc6d7edd2e1b91d5fabc5dce5264f03"
+  }
+]

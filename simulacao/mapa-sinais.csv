@@ -1,0 +1,35 @@
+﻿chave;rotulo;offset_base_zero;tipo
+temperature;Temperatura medida;0;float32
+setpoint;Setpoint;2;float32
+power;Potencia PID;4;float32
+kp;Kp;6;float32
+ki;Ki;8;float32
+kd;Kd;10;float32
+elapsed;Tempo do ensaio;12;float32
+error;Erro de controle;14;float32
+true_temperature;Temperatura interna do modelo;16;float32
+heater_temperature;Temperatura do aquecedor virtual;18;float32
+ambient;Ambiente virtual;20;float32
+supply;Tensao relativa;22;float32
+load_w;Carga termica adicional;24;float32
+p_term;Termo proporcional;26;float32
+i_term;Termo integral;28;float32
+d_term;Termo derivativo;30;float32
+sample_dt;Intervalo entre amostras;32;float32
+low_band;Limite inferior;34;float32
+high_band;Limite superior;36;float32
+trip_limit;Limite de alarme;38;float32
+phase;Fase do ensaio;40;uint16
+presence;Presenca;41;uint16
+vibration;Vibracao acima do limiar;42;uint16
+heat;Aquecimento;43;uint16
+conveyor;Esteira;44;uint16
+alarm;Alarme;45;uint16
+sensor_fault;Falha do sensor;46;uint16
+plates;Placas contadas;47;uint16
+vibration_events;Eventos de vibracao;48;uint16
+online;Comunicacao com CLP simulado;49;uint16
+start;Partida;50;uint16
+stop;Parada;51;uint16
+reset;Rearme;52;uint16
+run_code;Codigo do ensaio;53;uint16

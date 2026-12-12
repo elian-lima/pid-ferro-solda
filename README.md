@@ -1,35 +1,32 @@
-# Controle PID de Temperatura
+# Forno industrial didático com esteira
 
-## Objetivo
+Projeto de **Sensores e Instrumentação Eletrônica** e **Automação Industrial**. O ferro de solda representa o forno, o motor representa a movimentação da esteira e os sensores acompanham temperatura, presença de placas e vibração.
 
-Controlar a temperatura por malha fechada com PID, com supervisão em interface gráfica.
+Autores: Elian Lima Pererira (2315300010) e Luiz Felipe Souza da Silva (2315300062).
 
-## Metodologia
+## Conteúdo versionado
 
-- Firmware em ESP32 (Arduino IDE) com PID, controle de motor de passo e contagem por sensor.
-- Aquecimento por relé de estado sólido SSR-50DA, com temperatura medida pelo termopar tipo K e o módulo MAX6675.
-- Interface em Python (Tkinter e Matplotlib) para configuração, monitoramento e registro dos ensaios em CSV.
+| Material | Local |
+| --- | --- |
+| Firmware ESP32 v2 | [`firmware/pid_ferro_solda/pid_ferro_solda_v2.ino`](firmware/pid_ferro_solda/pid_ferro_solda_v2.ino) |
+| Projeto CODESYS com PID usado no ensaio final | [`simulacao/`](simulacao/README.md) |
+| Bloco Ladder importável e projeto CODESYS anterior | [`automacao-forno/codesys/`](automacao-forno/codesys/README.md) |
+| Apresentações de Sensores e Automação | [`apresentacoes/`](apresentacoes/README.md) |
+| Relatórios UEA em PDF | [`relatórios/`](relatórios/LEIA-ME-RELATORIOS.md) |
+| Tabelas, gráficos, métricas e registros dos testes | [`resultados/`](resultados/README.md) |
 
-## Estrutura
+A apresentação e o relatório de Automação contêm a base de Sensores e o complemento de CLP, mapa de sinais, 17 redes Ladder e 27 testes. As duas disciplinas usam os mesmos dados do ensaio.
 
-Os arquivos de automação e apresentação também estão reunidos neste repositório:
+## Resultados do ensaio final
 
-- [`automacao-forno/`](automacao-forno/README.md): Ladder do ISPSoft, projeto do CODESYS, mapa de sinais, scripts e registros dos testes.
-- [`apresentacoes/`](apresentacoes/README.md): prévia em PDF e atalho para a apresentação editável no Canva.
+O ensaio de 12/12/2026 foi realizado em simulação, com PID no CODESYS e histórico no ScadaBR. A referência foi de 60 °C, o pico medido foi de 63,75 °C e quatro placas foram contadas. O histórico consolidado contém 860 registros. As condições de execução e de encerramento estão documentadas em [`resultados/README.md`](resultados/README.md).
 
-```
-firmware/    Código do ESP32
-interface/   Supervisório em Python
-scripts/     Análises e identificação do processo
-docs/        Esquemas, listas de materiais e checklists
-```
+O firmware v2 corresponde à bancada de referência; os resultados simulados não comprovam sua execução no ESP32. A versão anterior por histerese está identificada separadamente da versão PID.
 
-## Integração com ScadaBR
+## Política do Git
 
-A pasta [`scada/`](scada/README.md) implementa a supervisão baseada em **`firmware/pid_ferro_solda/pid_ferro_solda_v2.ino`**, com ponte serial do ESP32, fonte Modbus TCP, 17 pontos, lista e representação gráfica nativa. A prévia está em [`scada/preview.html`](scada/preview.html) e o pacote de importação em [`scada/scadabr-pid.json`](scada/scadabr-pid.json).
-
-O firmware e a interface originais permanecem disponíveis. Consulte as instruções da integração antes de iniciar o gateway.
+O `.gitignore` admite somente firmware v2, projetos e fontes CODESYS, apresentações, relatórios, resultados e documentação essencial. Interfaces Python, ferramentas de aquisição, ISPSoft, ambientes virtuais, configurações locais, caches e arquivos de execução permanecem apenas na cópia local. O repositório contém os entregáveis acadêmicos; a infraestrutura local completa de execução não faz parte deste recorte.
 
 ## Licença
 
-Distribuído sob a licença MIT. Veja o arquivo [LICENSE](LICENSE).
+Distribuído sob a licença MIT. Consulte [LICENSE](LICENSE).

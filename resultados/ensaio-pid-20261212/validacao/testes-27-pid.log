@@ -1,0 +1,28 @@
+PASS 01 Idle at 25 C | permission=0 conveyor=0 alarm=0 count=0 power=0.0000
+PASS 02 Start enables PID | permission=1 conveyor=0 alarm=0 count=0 power=100.0000
+PASS 03 Conveyor at 58 C | permission=1 conveyor=1 alarm=0 count=0 power=0.0000
+PASS 04 Operation at 60 C | permission=1 conveyor=1 alarm=0 count=0 power=0.0000
+PASS 05 First plate | permission=1 conveyor=1 alarm=0 count=1 power=0.0000
+PASS 06 Held presence | permission=1 conveyor=1 alarm=0 count=1 power=0.0000
+PASS 07 Upper conveyor boundary 62 C | permission=1 conveyor=1 alarm=0 count=1 power=0.0000
+PASS 08 Second plate | permission=1 conveyor=1 alarm=0 count=2 power=0.0000
+PASS 09 Return to setpoint | permission=1 conveyor=1 alarm=0 count=2 power=0.0000
+PASS 10 Below conveyor band | permission=1 conveyor=0 alarm=0 count=2 power=0.0000
+PASS 11 Band restored without duplicate count | permission=1 conveyor=1 alarm=0 count=2 power=0.0000
+PASS 12 Vibration trips both | permission=0 conveyor=0 alarm=1 count=2 power=0.0000
+PASS 13 Held reset cannot clear | permission=0 conveyor=0 alarm=1 count=2 power=0.0000
+PASS 14 Release reset | permission=0 conveyor=0 alarm=1 count=2 power=0.0000
+PASS 15 Pulse reset no automatic restart | permission=0 conveyor=0 alarm=0 count=2 power=0.0000
+PASS 16 Release reset | permission=0 conveyor=0 alarm=0 count=2 power=0.0000
+PASS 17 New start | permission=1 conveyor=1 alarm=0 count=2 power=2.5588
+PASS 18 75 C overtemperature | permission=0 conveyor=0 alarm=1 count=2 power=0.0000
+PASS 19 Sensor fault blocks reset | permission=0 conveyor=0 alarm=1 count=2 power=0.0000
+PASS 20 Fault removed alarm retained | permission=0 conveyor=0 alarm=1 count=2 power=0.0000
+PASS 21 Reset and clear counter stopped | permission=0 conveyor=0 alarm=0 count=0 power=0.0000
+PASS 22 Ready | permission=0 conveyor=0 alarm=0 count=0 power=0.0000
+PASS 23 Stop overrides start | permission=0 conveyor=0 alarm=0 count=0 power=0.0000
+PASS 24 Start held after stop | permission=0 conveyor=0 alarm=0 count=0 power=0.0000
+PASS 25 Release start | permission=0 conveyor=0 alarm=0 count=0 power=0.0000
+PASS 26 New start after stop | permission=1 conveyor=1 alarm=0 count=0 power=6.7155
+PASS 27 Sensor fault stops both | permission=0 conveyor=0 alarm=1 count=0 power=0.0000
+RESULT: 27 checks passed on PID version; thermal response not tested here.

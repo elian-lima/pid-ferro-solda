@@ -25,6 +25,8 @@ O aquecimento liga a 29 °C ou menos e desliga a 31 °C ou mais. Entre esses lim
 1. Ative **Online > Simulation** para a aplicação e confirme que o CODESYS indica o modo de simulação.
 2. Faça login no alvo simulado e coloque a aplicação em execução.
 3. Escreva as entradas virtuais na lista de observação. Para um pulso, escreva `TRUE` e depois `FALSE`.
-4. Use `testar_simulador.py` pelo ScriptEngine do CODESYS para repetir a sequência automatizada. Os valores lidos no simulador ficam em `simulacao.log`.
+4. Consulte os registros já obtidos em [`../../resultados/legado-histerese/`](../../resultados/legado-histerese/). Os scripts locais de automação dos testes não fazem parte do recorte versionado.
 
 O XML `FB_Forno.xml` é a versão importável do bloco Ladder. O projeto inclui o bloco, o programa de apoio e a tarefa cíclica já associados.
+
+Esta é a versão anterior por histerese. O projeto PID usado no ensaio de 60 °C está em [`../../simulacao/`](../../simulacao/README.md).

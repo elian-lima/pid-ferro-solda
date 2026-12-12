@@ -1,3 +1,0 @@
-pymodbus==3.6.9
-pyserial==3.5
-requests==2.34.2

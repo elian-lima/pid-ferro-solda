@@ -1,0 +1,19 @@
+{
+  "run_id": "20261212-153757-cfe1ae",
+  "functional_protocol_complete": true,
+  "checks": {
+    "fases_0_a_6_registradas": true,
+    "ganhos_fixos": true,
+    "setpoint_60_constante": true,
+    "estabilizacao_inicial_confirmada": true,
+    "recuperacao_confirmada": true,
+    "quatro_placas_contadas": true,
+    "vibracao_desliga_atuadores_e_aciona_alarme": true,
+    "alarme_memorizado_apos_vibracao": true,
+    "historico_sem_lacunas": true
+  },
+  "formal_outcome_preserved": "interrompido",
+  "completion_stop_requested_s": 720.5929999999971,
+  "termination": "Parada cooperativa externa apos todas as etapas; defeito no encerramento automatico corrigido para futuras execucoes. O resultado bruto foi preservado.",
+  "source": "Tabela historica do ScadaBR; momento do pedido de parada conferido no CSV auxiliar do modelo"
+}
