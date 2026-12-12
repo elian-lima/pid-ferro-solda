@@ -1,13 +1,18 @@
 """Testes isolados: os pacotes abaixo sao fixtures e nunca entram no ScadaBR real."""
+import asyncio
 import math
 import sys
 import time
 import unittest
+import tempfile
+from types import SimpleNamespace
+from unittest.mock import patch
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from gateway_pid import PidStore, float_words, words_float
+from gateway_pid import PidStore, SerialLogMirror, float_words, words_float, write_status
 from configurar_scada import build_config, DEFINITIONS, POSITIONS
+from firmware_contract import FIRMWARE, firmware_contract
 from pymodbus.client import AsyncModbusTcpClient
 from pymodbus.datastore import ModbusServerContext
 from pymodbus.server import ModbusTcpServer
@@ -20,6 +25,31 @@ def fixtures(store):
 
 
 class ParserTests(unittest.TestCase):
+    def test_locked_status_file_preserves_online_data_and_recovers(self):
+        store = PidStore()
+        fixtures(store)
+        store.serial_name = 'COM_TEST'
+        store.commands.append('OFF')
+        with tempfile.TemporaryDirectory() as directory:
+            args = SimpleNamespace(data_dir=Path(directory), serial='auto')
+            with patch.object(Path, 'replace', side_effect=PermissionError('arquivo em uso')):
+                self.assertFalse(write_status(args, store))
+            self.assertTrue(store.online)
+            self.assertEqual(store.serial_name, 'COM_TEST')
+            self.assertEqual(store.values['pecas'], 42)
+            self.assertEqual(list(store.commands), ['OFF'])
+            self.assertTrue(write_status(args, store))
+            self.assertFalse(store.status_write_failed)
+            self.assertTrue((Path(directory) / 'status.json').is_file())
+
+    def test_protocol_matches_selected_v2_firmware(self):
+        contract = firmware_contract()
+        self.assertEqual(FIRMWARE.name, 'pid_ferro_solda_v2.ino')
+        self.assertEqual(contract['baudrate'], 115200)
+        self.assertEqual(contract['pacotes_campos'], {'D': 7, 'C': 5, 'M': 4, 'E': 5, 'P': 2, 'V': 5})
+        for command in ('SP', 'KP', 'KI', 'KD', 'RPM', 'SENT', 'MOTOR', 'ZERAR'):
+            self.assertIn(command, contract['comandos'])
+
     def test_original_protocol_nan_and_boot_lines(self):
         store = PidStore()
         self.assertFalse(store.ingest('rst:0x1 (POWERON_RESET)'))
@@ -44,7 +74,7 @@ class ParserTests(unittest.TestCase):
     def test_graphical_view_and_permissions_match_gateway(self):
         config = build_config()
         points = {point['xid']: point for point in config['dataPoints']}
-        self.assertEqual(len(points), 17)
+        self.assertEqual(len(points), 21)
         self.assertEqual(config['dataSources'][0]['port'], 5021)
         view = config['graphicalViews'][0]
         self.assertEqual(view['anonymousAccess'], 'NONE')
@@ -62,6 +92,39 @@ class ParserTests(unittest.TestCase):
             point = points['DP_PID_' + key]
             self.assertEqual(point['pointLocator']['offset'], offset)
             self.assertEqual(point['pointLocator']['settableOverride'], writable)
+
+
+class MonitorTests(unittest.IsolatedAsyncioTestCase):
+    async def test_multiple_monitors_receive_bytes_and_input_is_discarded(self):
+        mirror = SerialLogMirror()
+        server = await asyncio.start_server(mirror.connect, '127.0.0.1', 0)
+        clients = []
+        try:
+            port = server.sockets[0].getsockname()[1]
+            for _ in range(2):
+                clients.append(await asyncio.open_connection('127.0.0.1', port))
+            # The second connection callback has to run before publishing.
+            for _ in range(20):
+                if len(mirror.clients) == 2:
+                    break
+                await asyncio.sleep(0.01)
+            self.assertEqual(len(mirror.clients), 2)
+            clients[0][1].write(b'ON\nMOTOR ON\n')
+            await clients[0][1].drain()
+            payload = b'D,1000,26.25,300.0,0.0,0,0\n'
+            mirror.publish(payload)
+            for reader, _ in clients:
+                self.assertEqual(await asyncio.wait_for(reader.readexactly(len(payload)), 1), payload)
+            mirror.publish(b'P,42\n')
+            for reader, _ in clients:
+                self.assertEqual(await asyncio.wait_for(reader.readline(), 1), b'P,42\n')
+        finally:
+            for _, writer in clients:
+                writer.close()
+                await writer.wait_closed()
+            server.close()
+            await server.wait_closed()
+            await mirror.close()
 
 
 class TcpTests(unittest.IsolatedAsyncioTestCase):
@@ -82,6 +145,27 @@ class TcpTests(unittest.IsolatedAsyncioTestCase):
         self.assertTrue((await self.client.read_holding_registers(0, count=2, slave=1)).isError())
         self.assertTrue((await self.client.write_coil(0, True, slave=1)).isError())
         self.assertEqual(list(self.store.commands), [])
+
+    async def test_stops_have_priority_even_when_command_queue_is_full(self):
+        fixtures(self.store)
+        await self.client.write_coil(0, True, slave=1)
+        await self.client.write_coil(1, True, slave=1)
+        for _ in range(14):
+            self.assertFalse((await self.client.write_registers(2, float_words(300), slave=1)).isError())
+        self.assertEqual(len(self.store.commands), 16)
+        self.assertFalse((await self.client.write_coil(0, False, slave=1)).isError())
+        self.assertEqual(self.store.commands[0], 'OFF')
+        self.assertNotIn('ON', self.store.commands)
+        self.assertFalse((await self.client.write_coil(1, False, slave=1)).isError())
+        self.assertEqual(list(self.store.commands)[:2], ['MOTOR OFF', 'OFF'])
+        self.assertNotIn('MOTOR ON', self.store.commands)
+        self.assertLessEqual(len(self.store.commands), 16)
+        self.store.commands.clear()
+        for _ in range(16):
+            await self.client.write_registers(2, float_words(300), slave=1)
+        self.assertFalse((await self.client.write_coil(0, False, slave=1)).isError())
+        self.assertEqual(self.store.commands[0], 'OFF')
+        self.assertEqual(len(self.store.commands), 16)
 
     async def test_float_order_and_confirmed_setpoint(self):
         fixtures(self.store)

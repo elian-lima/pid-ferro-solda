@@ -1,0 +1,30 @@
+Simulation mode confirmed; physical target not configured.
+Simulator is in RUN.
+PASS 01 Idle at 25 C | heat=0 conveyor=0 alarm=0 count=0
+PASS 02 Start and preheat | heat=1 conveyor=0 alarm=0 count=0
+PASS 03 Conveyor enabled at 29 C | heat=1 conveyor=1 alarm=0 count=0
+PASS 04 Heat retained at 30 C | heat=1 conveyor=1 alarm=0 count=0
+PASS 05 First plate | heat=1 conveyor=1 alarm=0 count=1
+PASS 06 Held sensor does not count again | heat=1 conveyor=1 alarm=0 count=1
+PASS 07 Clear presence and reach 31 C | heat=0 conveyor=1 alarm=0 count=1
+PASS 08 Second plate | heat=0 conveyor=1 alarm=0 count=2
+PASS 09 Heat remains off at 30 C | heat=0 conveyor=1 alarm=0 count=2
+PASS 10 Heat resumes below band, conveyor off | heat=1 conveyor=0 alarm=0 count=2
+PASS 11 Conveyor resumes, held presence ignored | heat=1 conveyor=1 alarm=0 count=2
+PASS 12 Vibration stops both outputs | heat=0 conveyor=0 alarm=1 count=2
+PASS 13 Held reset cannot clear alarm after recovery | heat=0 conveyor=0 alarm=1 count=2
+PASS 14 Release reset | heat=0 conveyor=0 alarm=1 count=2
+PASS 15 Pulse reset, no auto restart | heat=0 conveyor=0 alarm=0 count=2
+PASS 16 Release reset | heat=0 conveyor=0 alarm=0 count=2
+PASS 17 New start | heat=1 conveyor=1 alarm=0 count=2
+PASS 18 45 C activates overtemperature alarm | heat=0 conveyor=0 alarm=1 count=2
+PASS 19 Sensor fault prevents reset | heat=0 conveyor=0 alarm=1 count=2
+PASS 20 Fault removed, alarm held | heat=0 conveyor=0 alarm=1 count=2
+PASS 21 Reset and clear counter stopped | heat=0 conveyor=0 alarm=0 count=0
+PASS 22 Ready after releasing reset | heat=0 conveyor=0 alarm=0 count=0
+PASS 23 Stop overrides simultaneous start | heat=0 conveyor=0 alarm=0 count=0
+PASS 24 Release stop with start held | heat=0 conveyor=0 alarm=0 count=0
+PASS 25 Release start | heat=0 conveyor=0 alarm=0 count=0
+PASS 26 Start after stop | heat=1 conveyor=1 alarm=0 count=0
+PASS 27 Separate sensor fault stops both | heat=0 conveyor=0 alarm=1 count=0
+RESULT: 27 checks passed.

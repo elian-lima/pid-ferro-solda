@@ -60,6 +60,7 @@ class PidStore(ModbusSlaveContext):
         self.last_data = 0.0
         self.last_error = ''
         self.serial_name = None
+        self.status_write_failed = False
 
     @property
     def online(self):
@@ -89,7 +90,7 @@ class PidStore(ModbusSlaveContext):
             self.last_data = time.monotonic()
         elif kind == 'C' and len(parts) == 5:
             update = dict(zip(('kp', 'ki', 'kd', 'setpoint'), map(finite, parts[1:])))
-        elif kind == 'M' and len(parts) == 3:
+        elif kind == 'M' and len(parts) in (3, 4):
             update = dict(rpm_alvo=finite(parts[1]), horario=bit(parts[2]))
         elif kind == 'E' and len(parts) == 5:
             update = dict(rpm_alvo=finite(parts[1]), rpm_calculada=finite(parts[2]),
@@ -158,6 +159,16 @@ class PidStore(ModbusSlaveContext):
     def _set_command(self, fx, address, values):
         if not self.validate(fx, address, len(values)):
             raise ValueError('Escrita indisponivel')
+        if fx in (5, 15) and address in (0, 1) and not bool(values[0]):
+            stop = 'OFF' if address == 0 else 'MOTOR OFF'
+            actuator_commands = {'ON', 'OFF'} if address == 0 else {'MOTOR ON', 'MOTOR OFF'}
+            # Retira acionamentos pendentes deste atuador, evitando religar apos a parada.
+            self.commands = deque(command for command in self.commands if command not in actuator_commands)
+            if len(self.commands) >= 16:
+                self.commands.pop()
+            self.commands.appendleft(stop)
+            self.echo[address] = False
+            return
         if len(self.commands) >= 16:
             raise ValueError('Fila de comandos cheia')
         if fx == 16:
@@ -187,6 +198,42 @@ class PidStore(ModbusSlaveContext):
         self.commands.append(text)
 
 
+class SerialLogMirror:
+    """Copia a recepcao serial para monitores locais, sem aceitar comandos."""
+
+    def __init__(self):
+        self.clients = set()
+
+    async def connect(self, reader, writer):
+        self.clients.add(writer)
+        try:
+            # O monitor e somente leitura: entrada digitada nunca chega ao ESP32.
+            while await reader.read(4096):
+                pass
+        except (ConnectionError, OSError):
+            pass
+        finally:
+            self.clients.discard(writer)
+            writer.close()
+            try:
+                await writer.wait_closed()
+            except (ConnectionError, OSError):
+                pass
+
+    def publish(self, data):
+        for writer in tuple(self.clients):
+            if writer.is_closing() or writer.transport.get_write_buffer_size() > 65536:
+                self.clients.discard(writer)
+                writer.close()
+                continue
+            writer.write(data)
+
+    async def close(self):
+        for writer in tuple(self.clients):
+            writer.close()
+        self.clients.clear()
+
+
 def detect_port(requested):
     if requested != 'auto':
         return requested
@@ -201,11 +248,21 @@ def write_status(args, store, reason=None):
                  erro=reason or store.last_error, **store.values)
     destination = args.data_dir / 'status.json'
     temporary = destination.with_suffix('.tmp')
-    temporary.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding='utf-8')
-    temporary.replace(destination)
+    try:
+        temporary.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding='utf-8')
+        temporary.replace(destination)
+    except OSError as error:
+        # Leitores/OneDrive podem bloquear o replace no Windows. Isso nao e uma
+        # falha serial: preservar a conexao e tentar publicar na proxima volta.
+        if not store.status_write_failed:
+            LOG.warning('Status em disco indisponivel; serial preservada: %s', error)
+        store.status_write_failed = True
+        return False
+    store.status_write_failed = False
+    return True
 
 
-async def serial_loop(args, store):
+async def serial_loop(args, store, mirror=None):
     port = None
     buffer = bytearray()
     next_get = 0.0
@@ -236,6 +293,8 @@ async def serial_loop(args, store):
                     next_get = time.monotonic() + 2
                 incoming = port.read(port.in_waiting)
                 if incoming:
+                    if mirror is not None:
+                        mirror.publish(incoming)
                     buffer.extend(incoming)
                     if len(buffer) > 16384:
                         buffer.clear()
@@ -295,12 +354,16 @@ async def run(args):
     store = PidStore()
     server = ModbusTcpServer(ModbusServerContext(slaves={1: store}, single=False), address=(args.host, args.port))
     collector = None
+    monitor_server = None
+    mirror = SerialLogMirror()
     try:
         if not await server.listen():
             raise OSError(f'Porta TCP {args.port} indisponivel')
+        monitor_server = await asyncio.start_server(mirror.connect, '127.0.0.1', args.monitor_port)
+        LOG.info('Logs seriais somente leitura em socket://127.0.0.1:%s', args.monitor_port)
         (args.data_dir / 'runtime.json').write_text(json.dumps({'id': os.getpid(), 'instance': args.instance}), encoding='utf-8')
         LOG.info('Modbus TCP em %s:%s, unidade 1', args.host, args.port)
-        collector = asyncio.create_task(serial_loop(args, store))
+        collector = asyncio.create_task(serial_loop(args, store, mirror))
         stop_file = args.data_dir / 'stop.txt'
         while not collector.done():
             if stop_file.exists() and stop_file.read_text(encoding='utf-8-sig').strip() == args.instance:
@@ -316,6 +379,10 @@ async def run(args):
             except asyncio.CancelledError:
                 pass
         await server.shutdown()
+        if monitor_server:
+            monitor_server.close()
+            await monitor_server.wait_closed()
+        await mirror.close()
 
 
 def main():
@@ -323,6 +390,8 @@ def main():
     parser.add_argument('--serial', default='auto')
     parser.add_argument('--host', default='127.0.0.1')
     parser.add_argument('--port', type=int, default=5021)
+    parser.add_argument('--monitor-port', type=int, default=5022,
+                        help='Porta TCP local para o monitor de logs somente leitura')
     parser.add_argument('--data-dir', type=Path, default=ROOT / 'dados')
     parser.add_argument('--instance', default=uuid.uuid4().hex, help=argparse.SUPPRESS)
     args = parser.parse_args()

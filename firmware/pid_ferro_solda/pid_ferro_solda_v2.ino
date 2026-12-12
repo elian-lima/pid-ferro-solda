@@ -1,4 +1,4 @@
-#include <Arduino.h>
+  #include <Arduino.h>
 #include <max6675.h>
 #include <Preferences.h>
 
@@ -12,6 +12,20 @@ const int PIN_PASSO = 33;
 const int PIN_DIRECAO = 32;
 const int PIN_ENABLE = 25;
 const int PIN_SENSOR = 35;
+const int PIN_VIBRACAO = 27;
+const int NIVEL_VIBRACAO = HIGH;
+portMUX_TYPE muxVibracao = portMUX_INITIALIZER_UNLOCKED;
+volatile uint32_t eventosVibracao = 0;
+volatile bool pulsoVibracao = false;
+bool alarmeVibracao = false;
+bool pararPorVibracao = false;
+
+void IRAM_ATTR registrarVibracao() {
+  portENTER_CRITICAL_ISR(&muxVibracao);
+  ++eventosVibracao;
+  pulsoVibracao = true;
+  portEXIT_CRITICAL_ISR(&muxVibracao);
+}
 
 const int PASSOS_POR_VOLTA = 200;
 const int MICROPASSOS = 1;
@@ -96,13 +110,28 @@ void salvar() {
 
 void enviarConfig() {
   Serial.printf("C,%.4f,%.4f,%.4f,%.1f\n", kp, ki, kd, setpoint);
-  Serial.printf("M,%.1f,%d\n", rpmAlvo, sentidoHorario ? 1 : 0);
+  Serial.printf("M,%.1f,%d,%d\n", rpmAlvo, sentidoHorario ? 1 : 0, pararPorVibracao);
 }
 
 void enviarEstado() {
   bool rodando = motorLigado || rpmAtual > 0;
   Serial.printf("E,%.1f,%.1f,%d,%d\n", rpmAlvo, rpmAtual, sentidoHorario ? 1 : 0, rodando ? 1 : 0);
   Serial.printf("P,%lu\n", contagemPecas);
+}
+
+void enviarVibracao() {
+  portENTER_CRITICAL(&muxVibracao);
+  uint32_t eventos = eventosVibracao;
+  bool pulso = pulsoVibracao;
+  pulsoVibracao = false;
+  portEXIT_CRITICAL(&muxVibracao);
+  bool ativa = digitalRead(PIN_VIBRACAO) == NIVEL_VIBRACAO;
+  bool detectada = ativa || pulso;
+  if (detectada) {
+    alarmeVibracao = true;
+    if (pararPorVibracao) motorLigado = false;
+  }
+  Serial.printf("V,%lu,%d,%d,%d\n", (unsigned long)eventos, ativa, alarmeVibracao, detectada);
 }
 
 void calcularPID(float dt) {
@@ -156,6 +185,16 @@ void processarComando(String cmd) {
     }
   }
   else if (nome == "ZERAR") contagemPecas = 0;
+  else if (nome == "VIB_RESET") {
+    portENTER_CRITICAL(&muxVibracao);
+    eventosVibracao = 0;
+    pulsoVibracao = false;
+    portEXIT_CRITICAL(&muxVibracao);
+    alarmeVibracao = false;
+  }
+  else if (nome == "VIB_PARAR" && (argumento == "0" || argumento == "1")) {
+    pararPorVibracao = argumento == "1";
+  }
   else if (nome == "GET") { enviarConfig(); enviarEstado(); return; }
   else { Serial.println("ERRO comando invalido"); return; }
 
@@ -221,6 +260,9 @@ void setup() {
 
   pinMode(PIN_SENSOR, INPUT);
   estadoSensorAnterior = digitalRead(PIN_SENSOR);
+  pinMode(PIN_VIBRACAO, INPUT);
+  attachInterrupt(digitalPinToInterrupt(PIN_VIBRACAO), registrarVibracao,
+                  NIVEL_VIBRACAO == HIGH ? RISING : FALLING);
 
   Serial.begin(115200);
   carregar();
@@ -257,6 +299,7 @@ void loop() {
 
     Serial.printf("D,%lu,%.2f,%.1f,%.1f,%d,%d\n", agora, temperatura, setpoint, saida, habilitado, falha);
     enviarEstado();
+    enviarVibracao();
   }
 
   while (agora - inicioJanela >= JANELA_MS) inicioJanela += JANELA_MS;

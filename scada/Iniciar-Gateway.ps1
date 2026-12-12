@@ -6,6 +6,7 @@ if (Test-Path -LiteralPath $pidScadaStateFile) {
     $pidScadaRunning = Get-Process -Id $pidScadaState.id -ErrorAction SilentlyContinue
     if ($pidScadaRunning -and $pidScadaRunning.StartTime.ToUniversalTime().ToString('o') -eq $pidScadaState.started) {
         Write-Output ('Gateway PID ja iniciado: '+$pidScadaState.id)
+        & (Join-Path $PSScriptRoot 'Iniciar-Vibracao.ps1')
         return
     }
 }
@@ -29,3 +30,4 @@ for ($pidScadaAttempt=0; $pidScadaAttempt -lt 40; $pidScadaAttempt++) {
 if (-not $pidScadaProcess) { throw 'Gateway nao iniciou. Consulte scada\logs\gateway-stderr.log.' }
 @{id=$pidScadaProcess.Id;started=$pidScadaProcess.StartTime.ToUniversalTime().ToString('o');instance=$pidScadaInstance} | ConvertTo-Json | Set-Content -LiteralPath $pidScadaStateFile -Encoding UTF8
 Write-Output ('Gateway PID: 127.0.0.1:5021, unidade 1. PID '+$pidScadaProcess.Id)
+& (Join-Path $PSScriptRoot 'Iniciar-Vibracao.ps1')

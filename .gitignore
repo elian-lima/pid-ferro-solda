@@ -9,6 +9,8 @@ build/
 *.elf
 *.map
 .venv/
+.pio/
+logs/
 scada/dados/
 scada/logs/
 scada/backups/
