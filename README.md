@@ -1,32 +1,66 @@
 # Forno industrial didático com esteira
 
-Projeto de **Sensores e Instrumentação Eletrônica** e **Automação Industrial**. O ferro de solda representa o forno, o motor representa a movimentação da esteira e os sensores acompanham temperatura, presença de placas e vibração.
+**Sensores e Instrumentação Eletrônica · Automação Industrial · UEA**
 
-Autores: Elian Lima Pererira (2315300010) e Luiz Felipe Souza da Silva (2315300062).
+O projeto representa um forno industrial para processamento de placas: o ferro de solda representa o aquecimento do forno, o motor representa a movimentação da esteira, o sensor de presença identifica a passagem das placas e o sensor de vibração acompanha uma condição de operação do equipamento. A temperatura é regulada por PID e os sinais são acompanhados no ScadaBR.
 
-## Conteúdo versionado
-
-| Material | Local |
+| Aluno | Matrícula |
 | --- | --- |
-| Firmware ESP32 v2 | [`firmware/pid_ferro_solda/pid_ferro_solda_v2.ino`](firmware/pid_ferro_solda/pid_ferro_solda_v2.ino) |
-| Projeto CODESYS com PID usado no ensaio final | [`simulacao/`](simulacao/README.md) |
-| Bloco Ladder importável e projeto CODESYS anterior | [`automacao-forno/codesys/`](automacao-forno/codesys/README.md) |
-| Apresentações de Sensores e Automação | [`apresentacoes/`](apresentacoes/README.md) |
-| Relatórios UEA em PDF | [`relatórios/`](relatórios/LEIA-ME-RELATORIOS.md) |
-| Tabelas, gráficos, métricas e registros dos testes | [`resultados/`](resultados/README.md) |
+| Elian Lima Pererira | 2315300010 |
+| Luiz Felipe Souza da Silva | 2315300062 |
 
-A apresentação e o relatório de Automação contêm a base de Sensores e o complemento de CLP, mapa de sinais, 17 redes Ladder e 27 testes. As duas disciplinas usam os mesmos dados do ensaio.
+## Relatórios e apresentações finais
 
-## Resultados do ensaio final
+| Disciplina | Relatório em PDF | Apresentação no Canva | Conteúdo |
+| --- | --- | --- | --- |
+| Sensores e Instrumentação Eletrônica | [Relatório de Sensores](relatorios/sensores-instrumentacao.pdf) | [Abrir apresentação](https://www.canva.com/d/tAtzU7RQ8la_V4R) | Instrumentação, bancada, controle de temperatura e supervisão. |
+| Automação Industrial | [Relatório de Automação](relatorios/automacao-industrial.pdf) | [Abrir apresentação](https://www.canva.com/d/j1QznBZ-TugOrPA) | Mesma base de Sensores, acrescida do CLP, mapa de sinais, 17 redes Ladder e 27 testes funcionais. |
 
-O ensaio de 12/12/2026 foi realizado em simulação, com PID no CODESYS e histórico no ScadaBR. A referência foi de 60 °C, o pico medido foi de 63,75 °C e quatro placas foram contadas. O histórico consolidado contém 860 registros. As condições de execução e de encerramento estão documentadas em [`resultados/README.md`](resultados/README.md).
+As duas disciplinas utilizam o mesmo conjunto de resultados. Os atalhos das apresentações também estão na pasta [apresentacoes](apresentacoes).
 
-O firmware v2 corresponde à bancada de referência; os resultados simulados não comprovam sua execução no ESP32. A versão anterior por histerese está identificada separadamente da versão PID.
+## Resultados
 
-## Política do Git
+Ensaio registrado em **12/12/2026**, com **860 registros** no ScadaBR. Os dados térmicos têm origem em um ensaio computacional; a etapa de Automação utilizou o CLP simulado no CODESYS.
 
-O `.gitignore` admite somente firmware v2, projetos e fontes CODESYS, apresentações, relatórios, resultados e documentação essencial. Interfaces Python, ferramentas de aquisição, ISPSoft, ambientes virtuais, configurações locais, caches e arquivos de execução permanecem apenas na cópia local. O repositório contém os entregáveis acadêmicos; a infraestrutura local completa de execução não faz parte deste recorte.
+| Parâmetro ou indicador | Valor |
+| --- | --- |
+| Referência de temperatura (setpoint) | 60 °C |
+| Ganho proporcional — Kp | 3 %/°C |
+| Ganho integral — Ki | 0,04 %/(°C·s) |
+| Ganho derivativo — Kd | 10 %·s/°C |
+| Temperatura inicial média | 25,3 °C |
+| Pico de temperatura | 63,75 °C |
+| Sobressinal acima da referência | 3,75 °C |
+| Tempo de subida, de 10% a 90% da variação | 83 s |
+| Tempo de acomodação na faixa de 58 a 62 °C | 267,6 s após habilitar o aquecimento, com permanência confirmada por 120 s |
+| Menor temperatura após a aplicação de carga fria | 56,5 °C |
+| Placas contabilizadas | 4 |
+| Resposta à vibração | Desligamento do aquecimento e da esteira, com retenção do alarme |
+| Testes funcionais do CLP | 27 de 27 aprovados |
+
+O registro abrange aquecimento, pico, acomodação, aplicação de carga fria, recuperação, passagem das placas e atuação da proteção por vibração. Os critérios funcionais foram verificados; a coleta foi encerrada manualmente após o desligamento e o registro do resfriamento.
+
+### Tabelas de registro
+
+| Arquivo | Conteúdo |
+| --- | --- |
+| [Registros do processo — CSV](resultados/registros.csv) | 860 linhas com data e hora de Manaus, tempo, temperatura, referência, erro, potência PID, ganhos, presença, vibração, aquecimento, esteira, alarme e contagem de placas. |
+| [Testes do CLP — CSV](resultados/testes-clp.csv) | 27 cenários com estados das saídas, contagem de placas e resultado de cada teste. |
+
+Os arquivos CSV usam ponto e vírgula como separador e vírgula decimal. Nos sinais digitais, **0 = desligado/ausente** e **1 = ligado/presente**; na coluna de alarme, **1 = alarme ativo**. O tempo decorrido é o valor registrado pelo processo; a data e hora identificam cada aquisição do ScadaBR.
+
+### Gráficos
+
+**Temperatura e referência:** subida, pico, acomodação, carga fria e desligamento.
+
+![Temperatura e referência ao longo do ensaio](resultados/temperatura.png)
+
+| Gráfico complementar | O que apresenta |
+| --- | --- |
+| [Potência do PID](resultados/potencia-pid.png) | Ação de controle ao longo do ensaio. |
+| [Presença, vibração e contagem de placas](resultados/presenca-vibracao.png) | Detalhe dos pulsos e das quatro placas contabilizadas. |
+| [Intertravamentos do CLP](resultados/automacao-clp.png) | Relação entre vibração, estado da esteira e retenção do alarme. |
 
 ## Licença
 
-Distribuído sob a licença MIT. Consulte [LICENSE](LICENSE).
+[MIT](LICENSE).

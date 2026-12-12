@@ -1,8 +1,0 @@
-{"event": "FASE", "phase": 0, "elapsed": 0.0}
-{"event": "INICIO", "utc": "2026-12-12T19:38:21.075381+00:00"}
-{"event": "FASE", "phase": 1, "elapsed": 60.06199999999808}
-{"event": "FASE", "phase": 2, "elapsed": 447.3590000000004}
-{"event": "FASE", "phase": 3, "elapsed": 478.625}
-{"event": "FASE", "phase": 4, "elapsed": 523.0}
-{"event": "FASE", "phase": 5, "elapsed": 664.8590000000004}
-{"event": "FASE", "phase": 6, "elapsed": 705.9840000000004}

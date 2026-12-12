@@ -1,0 +1,28 @@
+﻿Teste;Cenário;Permissão PID;Esteira;Alarme;Placas;Potência PID (%);Resultado
+01;Repouso a 25 °C;0;0;0;0;0,0000;APROVADO
+02;Partida habilita PID;1;0;0;0;100,0000;APROVADO
+03;Esteira a 58 °C;1;1;0;0;0,0000;APROVADO
+04;Operação a 60 °C;1;1;0;0;0,0000;APROVADO
+05;Primeira placa;1;1;0;1;0,0000;APROVADO
+06;Presença mantida sem recontagem;1;1;0;1;0,0000;APROVADO
+07;Limite superior de 62 °C;1;1;0;1;0,0000;APROVADO
+08;Segunda placa;1;1;0;2;0,0000;APROVADO
+09;Retorno ao setpoint;1;1;0;2;0,0000;APROVADO
+10;Abaixo da faixa da esteira;1;0;0;2;0,0000;APROVADO
+11;Retorno sem duplicar a contagem;1;1;0;2;0,0000;APROVADO
+12;Vibração desliga atuadores;0;0;1;2;0,0000;APROVADO
+13;Rearme mantido não apaga alarme;0;0;1;2;0,0000;APROVADO
+14;Liberação do rearme;0;0;1;2;0,0000;APROVADO
+15;Pulso de rearme sem partida automática;0;0;0;2;0,0000;APROVADO
+16;Liberação do rearme;0;0;0;2;0,0000;APROVADO
+17;Nova partida;1;1;0;2;2,5588;APROVADO
+18;Sobretemperatura em 75 °C;0;0;1;2;0,0000;APROVADO
+19;Falha do sensor impede rearme;0;0;1;2;0,0000;APROVADO
+20;Falha removida e alarme mantido;0;0;1;2;0,0000;APROVADO
+21;Rearme e limpeza com processo parado;0;0;0;0;0,0000;APROVADO
+22;Pronto após liberação;0;0;0;0;0,0000;APROVADO
+23;Parada tem prioridade sobre partida;0;0;0;0;0,0000;APROVADO
+24;Partida mantida após parada;0;0;0;0;0,0000;APROVADO
+25;Liberação da partida;0;0;0;0;0,0000;APROVADO
+26;Nova partida após parada;1;1;0;0;6,7155;APROVADO
+27;Falha do sensor desliga atuadores;0;0;1;0;0,0000;APROVADO

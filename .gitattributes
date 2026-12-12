@@ -1,10 +1,4 @@
-# Preservar os arquivos finais sem conversao de quebras de linha.
+# Preservar PDFs, imagens e tabelas da entrega.
 *.pdf binary
-*.project binary
-*.zip binary
 *.png binary
-*.jpg binary
-*.jpeg binary
-
-# Os hashes dos resultados referem-se aos bytes originais da coleta.
-/resultados/** -text
+/resultados/*.csv -text

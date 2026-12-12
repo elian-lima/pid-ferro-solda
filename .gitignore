@@ -1,77 +1,25 @@
-# Somente os entregaveis abaixo entram no repositorio.
+# Entrega final: apenas documentos, links e resultados selecionados.
 /*
 !/.gitignore
 !/.gitattributes
 !/README.md
 !/LICENSE
 
-# Firmware ESP32: somente a versao 2.
-!/firmware/
-/firmware/*
-!/firmware/pid_ferro_solda/
-/firmware/pid_ferro_solda/*
-!/firmware/pid_ferro_solda/pid_ferro_solda_v2.ino
+!/relatorios/
+/relatorios/*
+!/relatorios/sensores-instrumentacao.pdf
+!/relatorios/automacao-industrial.pdf
 
-# CODESYS: versao anterior por histerese e fontes Ladder/ST.
-!/automacao-forno/
-/automacao-forno/*
-!/automacao-forno/codesys/
-/automacao-forno/codesys/*
-!/automacao-forno/codesys/*.project
-!/automacao-forno/codesys/*.xml
-!/automacao-forno/codesys/*.st
-!/automacao-forno/codesys/README.md
-
-# CODESYS: projeto PID utilizado no ensaio final.
-!/simulacao/
-/simulacao/*
-!/simulacao/Forno_PID_Simulado.project
-!/simulacao/PLC_PID.decl.st
-!/simulacao/PLC_PID.st
-!/simulacao/mapa-sinais.csv
-!/simulacao/README.md
-
-# Apresentacoes: arquivos, links do Canva e recursos visuais.
 !/apresentacoes/
 /apresentacoes/*
-!/apresentacoes/*.url
-!/apresentacoes/*.pdf
-!/apresentacoes/apresentacao-*.html
-!/apresentacoes/apresentacao-*.zip
-!/apresentacoes/canva-apresentacoes.json
-!/apresentacoes/README.md
-!/apresentacoes/recursos/
-/apresentacoes/recursos/*
-!/apresentacoes/recursos/*.png
-!/apresentacoes/recursos/*.svg
-!/apresentacoes/recursos/*.jpeg
-!/apresentacoes/recursos/*.jpg
+!/apresentacoes/sensores.url
+!/apresentacoes/automacao.url
 
-# Relatorios: PDFs, orientacoes e recursos.
-!/relatórios/
-/relatórios/*
-!/relatórios/*.pdf
-!/relatórios/*.md
-!/relatórios/manifesto-relatorios.json
-!/relatórios/recursos/
-/relatórios/recursos/*
-!/relatórios/recursos/*.jpeg
-!/relatórios/recursos/*.jpg
-!/relatórios/recursos/*.png
-!/relatórios/recursos/*.pdf
-
-# Resultados selecionados: historicos, tabelas, graficos e validacoes.
 !/resultados/
-
-# Caches e arquivos temporarios.
-**/__pycache__/
-*.pyc
-*.pyo
-*.tmp
-*.temp
-*.bak
-*.opt
-*.precompilecache
-*.simulation.bootinfo
-*.simulation.bootinfo_guids
-*.simulation.compileinfo
+/resultados/*
+!/resultados/registros.csv
+!/resultados/testes-clp.csv
+!/resultados/temperatura.png
+!/resultados/potencia-pid.png
+!/resultados/presenca-vibracao.png
+!/resultados/automacao-clp.png
