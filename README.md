@@ -11,12 +11,19 @@ O projeto representa um forno industrial para processamento de placas: o ferro d
 
 ## Relatórios e apresentações finais
 
-| Disciplina | Relatório em PDF | Apresentação no Canva | Conteúdo |
+| Disciplina | Relatório em PDF | Apresentação | Conteúdo |
 | --- | --- | --- | --- |
-| Sensores e Instrumentação Eletrônica | [Relatório de Sensores](relatorios/sensores-instrumentacao.pdf) | [Abrir apresentação](https://www.canva.com/d/tAtzU7RQ8la_V4R) | Instrumentação, bancada, controle de temperatura e supervisão. |
-| Automação Industrial | [Relatório de Automação](relatorios/automacao-industrial.pdf) | [Abrir apresentação](https://www.canva.com/d/j1QznBZ-TugOrPA) | Mesma base de Sensores, acrescida do CLP, mapa de sinais, 17 redes Ladder e 27 testes funcionais. |
+| Sensores e Instrumentação Eletrônica | [Relatório de Sensores](relatorios/sensores-instrumentacao.pdf) | [PDF](apresentacoes/sensores-instrumentacao.pdf) · [Canva](https://www.canva.com/d/tAtzU7RQ8la_V4R) | Instrumentação, bancada, controle de temperatura e supervisão. |
+| Automação Industrial | [Relatório de Automação](relatorios/automacao-industrial.pdf) | [PDF](apresentacoes/automacao-industrial.pdf) · [Canva](https://www.canva.com/d/j1QznBZ-TugOrPA) | Mesma base de Sensores, acrescida do CLP, mapa de sinais, 17 redes Ladder e 27 testes funcionais. |
 
 As duas disciplinas utilizam o mesmo conjunto de resultados. Os atalhos das apresentações também estão na pasta [apresentacoes](apresentacoes).
+
+## Vídeo de Automação Industrial
+
+A demonstração de 4 min 48 s apresenta as redes Ladder no CODESYS, o PID e os resultados registrados no ScadaBR. O vídeo tem narração e legendas em português.
+
+- [Vídeo da demonstração (MP4)](video/forno-industrial-codesys.mp4)
+- [Legendas editáveis (SRT)](video/forno-industrial-codesys-pt-br.srt)
 
 ## Resultados
 

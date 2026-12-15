@@ -1,0 +1,183 @@
+1
+00:00:00,260 --> 00:00:08,321
+Este projeto didático representa um forno industrial com esteira para
+processamento de placas.
+
+2
+00:00:08,672 --> 00:00:16,924
+A automação foi executada no simulador do CODESYS, com o histórico
+registrado no ScadaBR.
+
+3
+00:00:17,843 --> 00:00:24,797
+O ferro de solda representa o forno, e o motor de passo representa a esteira.
+
+4
+00:00:25,172 --> 00:00:31,236
+O termopar acompanha a temperatura. O sensor de presença identifica a
+
+5
+00:00:31,236 --> 00:00:37,827
+passagem da placa, e o de vibração sinaliza quando o limiar é ultrapassado.
+
+6
+00:00:38,718 --> 00:00:48,008
+No ensaio, o modelo térmico em Python gera as leituras, e o CODESYS calcula
+a resposta do controlador.
+
+7
+00:00:48,380 --> 00:00:58,244
+A ponte publica sinais e estados via Modbus TCP, e o ScadaBR grava as curvas
+e a tabela de registros.
+
+8
+00:00:59,135 --> 00:01:05,878
+No CODESYS, o bloco FB Forno contém dezessete redes Ladder.
+
+9
+00:01:05,878 --> 00:01:12,164
+O programa PLC PRG integra essas redes ao controle PID.
+
+10
+00:01:12,547 --> 00:01:18,334
+A tarefa principal roda a cada vinte milissegundos. O cálculo
+
+11
+00:01:18,334 --> 00:01:24,217
+do PID usa o intervalo entre as novas amostras de temperatura.
+
+12
+00:01:25,135 --> 00:01:30,628
+Nas redes um a quatro, o comando atual é comparado ao estado
+
+13
+00:01:30,628 --> 00:01:36,303
+anterior. A mudança de zero para um gera um pulso de um ciclo.
+
+14
+00:01:36,672 --> 00:01:42,829
+Assim, segurar o botão de partida ou de rearme não repete o comando.
+
+15
+00:01:43,718 --> 00:01:48,263
+Vibração acima do limiar, falha do sensor ou outra
+
+16
+00:01:48,263 --> 00:01:53,171
+condição inválida ativa o alarme, que fica memorizado.
+
+17
+00:01:53,547 --> 00:01:59,044
+O alarme e o comando de parada retiram a operação. O rearme
+
+18
+00:01:59,044 --> 00:02:04,075
+só funciona com a falha removida e a partida liberada.
+
+19
+00:02:04,968 --> 00:02:10,042
+A esteira é autorizada quando o processo está em operação,
+
+20
+00:02:10,042 --> 00:02:15,204
+sem alarme, entre cinquenta e oito e sessenta e dois graus.
+
+21
+00:02:15,588 --> 00:02:21,746
+Cada borda do sensor de presença soma uma placa se a esteira estiver
+
+22
+00:02:21,746 --> 00:02:27,541
+autorizada. A contagem só pode ser zerada com o processo parado.
+
+23
+00:02:28,427 --> 00:02:34,322
+O Ladder autoriza o aquecimento. Em Structured Text, o PID usa a
+
+24
+00:02:34,322 --> 00:02:40,771
+diferença entre a referência e a temperatura para calcular a potência.
+
+25
+00:02:41,130 --> 00:02:46,233
+A referência foi sessenta graus, com K p igual a três,
+
+26
+00:02:46,233 --> 00:02:51,431
+K i igual a zero vírgula zero quatro e K d igual a dez.
+
+27
+00:02:52,343 --> 00:02:57,321
+A temperatura saiu de cerca de vinte e cinco graus e atingiu
+
+28
+00:02:57,321 --> 00:03:02,049
+um pico de sessenta e três vírgula setenta e cinco graus.
+
+29
+00:03:02,422 --> 00:03:10,514
+O tempo de subida foi de oitenta e três segundos. A acomodação na faixa de
+mais ou menos dois
+
+30
+00:03:10,514 --> 00:03:18,432
+graus começou cerca de quatro minutos e vinte e oito segundos após habilitar o
+aquecimento.
+
+31
+00:03:19,343 --> 00:03:25,121
+A carga fria derrubou a temperatura a cinquenta e seis vírgula
+
+32
+00:03:25,121 --> 00:03:30,620
+cinco graus. O PID elevou a potência durante a recuperação.
+
+33
+00:03:31,005 --> 00:03:35,756
+Quando a leitura saiu da faixa térmica, a esteira
+
+34
+00:03:35,756 --> 00:03:40,894
+parou. Ela voltou a ser permitida após a recuperação.
+
+35
+00:03:41,802 --> 00:03:47,430
+O registro do processo mostra quatro placas contabilizadas.
+
+36
+00:03:47,430 --> 00:03:53,632
+Depois, um pulso de vibração desativou a esteira e o aquecimento.
+
+37
+00:03:54,005 --> 00:04:01,763
+A entrada de vibração voltou a zero, mas o alarme permaneceu ativo até um
+rearme válido.
+
+38
+00:04:02,677 --> 00:04:09,058
+Os vinte e sete testes funcionais foram aprovados no simulador.
+
+39
+00:04:09,058 --> 00:04:15,136
+Eles verificaram partida, contagem, parada, falhas e rearme.
+
+40
+00:04:15,505 --> 00:04:21,971
+O ensaio integrado gerou oitocentos e sessenta registros no ScadaBR.
+
+41
+00:04:21,971 --> 00:04:28,342
+A tabela completa e o resultado de cada teste acompanham a entrega.
+
+42
+00:04:29,260 --> 00:04:33,723
+A demonstração reúne detecção de placas, controle de
+
+43
+00:04:33,723 --> 00:04:39,130
+temperatura e intertravamento por vibração em um único projeto.
+
+44
+00:04:39,505 --> 00:04:47,724
+Elian Lima Pererira. Automação Industrial, Universidade do Estado do
+Amazonas.

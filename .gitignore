@@ -1,4 +1,4 @@
-# Entrega final: apenas documentos, links e resultados selecionados.
+# Entrega final: documentos, links, vídeo e resultados selecionados.
 /*
 !/.gitignore
 !/.gitattributes
@@ -14,6 +14,8 @@
 /apresentacoes/*
 !/apresentacoes/sensores.url
 !/apresentacoes/automacao.url
+!/apresentacoes/sensores-instrumentacao.pdf
+!/apresentacoes/automacao-industrial.pdf
 
 !/resultados/
 /resultados/*
@@ -23,3 +25,8 @@
 !/resultados/potencia-pid.png
 !/resultados/presenca-vibracao.png
 !/resultados/automacao-clp.png
+
+!/video/
+/video/*
+!/video/forno-industrial-codesys.mp4
+!/video/forno-industrial-codesys-pt-br.srt

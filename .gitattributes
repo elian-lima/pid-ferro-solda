@@ -1,4 +1,5 @@
 # Preservar PDFs, imagens e tabelas da entrega.
 *.pdf binary
 *.png binary
+*.mp4 binary
 /resultados/*.csv -text
